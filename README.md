@@ -1,37 +1,53 @@
 <div align="center">
+  <img src="icon.svg" width="88" alt="Logo Traversée sous la Manche">
+  <h1>Traversée sous la Manche</h1>
+  <p><strong>Quand le train plonge sous la mer, le site continue de vivre.</strong></p>
+  <p>
+    Un mode hors connexion, bilingue et familial pour les 35 minutes du Shuttle,<br>
+    qui se pose sur n'importe quel site sans en modifier une ligne.
+  </p>
+  <p>
+    <a href="https://eurotunnelfdefis-production.up.railway.app"><strong>▶ Ouvrir le site (SurfWatch + Traversée)</strong></a>
+    &nbsp;·&nbsp;
+    <a href="docs/record.mp4"><strong>🎬 Vidéo de démonstration</strong></a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/25019-prog/EuroTunnel"><strong>💻 Dépôt GitHub</strong></a>
+  </p>
+  <p><sub>Nuit de l'Info 2026 · Défi « Traversée sous la Manche » · Équipe NightShift</sub></p>
+</div>
 
-<img src="icon.svg" width="88" alt="Logo Traversée sous la Manche">
+---
 
-# Traversée sous la Manche
+## Sommaire
 
-**Quand le train plonge sous la mer, le site continue de vivre.**
-
-Un mode hors connexion, bilingue et familial pour les 35 minutes du Shuttle,<br>
-qui se pose sur n'importe quel site sans en modifier une ligne.
-
-### [▶ Ouvrir le site : SurfWatch + Traversée](https://eurotunnelfdefis-production.up.railway.app)
+- [Liens](#liens)
+- [La démo en 42 secondes](#la-démo-en-42-secondes)
+- [Le problème, notre réponse](#le-problème-notre-réponse)
+- [Intégrée à SurfWatch en une ligne](#intégrée-à-surfwatch-en-une-ligne)
+- [Le trajet, minute par minute](#le-trajet-minute-par-minute)
+- [Le mode Famille](#le-mode-famille)
+- [Quand la connexion coupe](#quand-la-connexion-coupe)
+- [Le GPS : suivre le vrai trajet](#le-gps--suivre-le-vrai-trajet)
+- [Ergonomie et accessibilité](#ergonomie-et-accessibilité)
+- [Réponse au cahier des charges](#réponse-au-cahier-des-charges)
+- [Architecture](#architecture)
+- [Pour les développeurs](#pour-les-développeurs)
 
 ---
 
 ## Liens
 
-| | |
+| Ressource | Adresse |
 |---|---|
-| **Site réalisé pendant la Nuit de l'Info** | https://eurotunnelfdefis-production.up.railway.app |
-| **Dépôt GitHub** | https://github.com/25019-prog/EuroTunnel |
-
+| Site réalisé pendant la Nuit de l'Info | <https://eurotunnelfdefis-production.up.railway.app> |
+| Dépôt GitHub | <https://github.com/25019-prog/EuroTunnel> |
+| Vidéo de démonstration | [`docs/record.mp4`](docs/record.mp4) (42 s) |
 
 ---
 
 ## La démo en 42 secondes
 
-<div align="center">
-
-### [▶ Regarder la vidéo de démonstration](docs/record.mp4)
-
-<sub>`docs/record.mp4` · 42 secondes</sub>
-
-</div>
+▶ **[Regarder la vidéo de démonstration](docs/record.mp4)**
 
 La vidéo montre la Traversée **branchée sur SurfWatch**, notre projet principal de la Nuit de l'Info :
 
@@ -49,30 +65,19 @@ La vidéo montre la Traversée **branchée sur SurfWatch**, notre projet princip
 
 ## Le problème, notre réponse
 
-<table>
-<tr>
-<td width="50%" valign="top">
+> **Le problème**
+> Le Shuttle relie Coquelles à Folkestone en 35 minutes, dont une vingtaine sous la mer. Là-dessous, la connexion coupe ou se dégrade : les pages ne chargent plus, les familles s'ennuient, l'application devient inutile.
 
-**Le problème**
-
-Le Shuttle relie Coquelles à Folkestone en 35 minutes, dont une vingtaine sous la mer. Là-dessous, la connexion coupe ou se dégrade : les pages ne chargent plus, les familles s'ennuient, l'application devient inutile.
-
-</td>
-<td width="50%" valign="top">
-
-**Notre réponse**
-
-Une couche qui se pose sur le site existant. Elle garde tout en cache, s'active seule quand le réseau tombe, suit le trajet minute par minute, change de langue à la frontière et propose des jeux qui n'ont besoin d'aucun réseau.
-
-</td>
-</tr>
-</table>
+> **Notre réponse**
+> Une couche qui se pose sur le site existant. Elle garde tout en cache, s'active seule quand le réseau tombe, suit le trajet minute par minute, change de langue à la frontière et propose des jeux qui n'ont besoin d'aucun réseau.
 
 ---
 
 ## Intégrée à SurfWatch en une ligne
 
-**[SurfWatch](https://eurotunnelfdefis-production.up.railway.app)** aide les surfeurs à choisir leur spot (vagues, vent, marée, indicateur de qualité de l'eau) et à garder un journal de leurs sessions. Il a été réalisé pour le défi Surfrider Foundation Europe. Pour lui ajouter la Traversée, une seule ligne suffit :
+**[SurfWatch](https://eurotunnelfdefis-production.up.railway.app)** aide les surfeurs à choisir leur spot (vagues, vent, marée, indicateur de qualité de l'eau) et à garder un journal de leurs sessions. Il a été réalisé pour le défi Surfrider Foundation Europe.
+
+Pour lui ajouter la Traversée, une seule ligne suffit :
 
 ```html
 <script src="traversee.js" data-sw="sw.js"></script>
@@ -80,7 +85,7 @@ Une couche qui se pose sur le site existant. Elle garde tout en cache, s'active 
 
 La Traversée vit dans un **Shadow DOM** : elle n'hérite d'aucun style de SurfWatch et n'en modifie aucun. Quand on la quitte, la page est rendue telle quelle.
 
-Essayez-le sur **https://eurotunnelfdefis-production.up.railway.app** : coupez le Wi-Fi et la Traversée prend le relais. Tout cela est visible dans la [vidéo de démonstration](docs/record.mp4) : connexion perdue, SurfWatch reste utilisable, passage en mode immersif, puis retour à SurfWatch intact.
+**Essayez-le :** ouvrez <https://eurotunnelfdefis-production.up.railway.app>, coupez le Wi-Fi, et la Traversée prend le relais.
 
 ---
 
@@ -101,6 +106,7 @@ Au retour, tout se déroule dans l'autre sens et la frontière remet l'interface
 <sub>Durées officielles de LeShuttle : 35 min de quai à quai, 58,4 km, 140 km/h maximum dans le tunnel. Les minutes d'entrée et de sortie du tunnel sont des estimations.</sub>
 
 La traversée démarre de trois façons :
+
 - avec le bouton **Passer en mode tunnel** ;
 - **toute seule** quand la connexion coupe (c'est ce que montre la vidéo) ;
 - **toute seule** quand le GPS perd le signal près d'un terminal.
@@ -111,29 +117,22 @@ La traversée démarre de trois façons :
 
 Sept jeux, accessibles dès l'ouverture, **sans réseau**. Les scores et les noms des joueurs restent sur l'appareil.
 
-<table>
-<tr>
-<td width="50%" valign="top">
+### Tous ensemble, sur un seul téléphone
 
-**Tous ensemble, sur un seul téléphone**
+| Jeu | Joueurs | Principe |
+|---|:---:|---|
+| **Mafia des profondeurs** | 4 à 12 | Les requins mafieux se cachent parmi les plongeurs : nuits, votes, médecin et détective. |
+| **Sur ton front !** | 2 + | Le téléphone sur le front, on devine le mot grâce aux indices des autres, et on **incline** le téléphone pour valider. |
+| **Qui de nous ?** | 3 + | « Qui de nous va s'endormir en premier ? » Tout le monde pointe, le plus désigné gagne un titre. |
 
-- **Mafia des profondeurs** · 4 à 12 joueurs. Les requins mafieux se cachent parmi les plongeurs : nuits, votes, médecin et détective.
-- **Sur ton front !** · Le téléphone sur le front, on devine le mot grâce aux indices des autres, et on **incline** le téléphone pour valider.
-- **Qui de nous ?** · « Qui de nous va s'endormir en premier ? » Tout le monde pointe, le plus désigné gagne un titre.
+### Seul ou à deux
 
-</td>
-<td width="50%" valign="top">
-
-**Seul ou à deux**
-
-- **Quiz de la Manche** · Huit questions sur le tunnel et la mer.
-- **Éclate-bulles** · Trente secondes de bulles et de perles, en évitant les méduses.
-- **Objets cachés** · Huit objets à retrouver parmi vingt, dans un fond marin encombré.
-- **Défi bilingue** · Traduire les mots de la mer, du français vers l'anglais et inversement.
-
-</td>
-</tr>
-</table>
+| Jeu | Principe |
+|---|---|
+| **Quiz de la Manche** | Huit questions sur le tunnel et la mer. |
+| **Éclate-bulles** | Trente secondes de bulles et de perles, en évitant les méduses. |
+| **Objets cachés** | Huit objets à retrouver parmi vingt, dans un fond marin encombré. |
+| **Défi bilingue** | Traduire les mots de la mer, du français vers l'anglais et inversement. |
 
 ---
 
@@ -163,11 +162,7 @@ La position ne quitte jamais l'appareil.
 
 ## Ergonomie et accessibilité
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
-**Ergonomie**
+### Ergonomie
 
 - Le site n'est **jamais remplacé** : « Continuer sur le site » réduit la Traversée à une barre compacte.
 - **Un seul geste** pour démarrer ; le reste se déclenche tout seul.
@@ -176,10 +171,7 @@ La position ne quitte jamais l'appareil.
 - **Langue automatique, jamais imposée** : les boutons FR / EN restent visibles.
 - **Pensé pour le téléphone** : grandes zones tactiles, mot à l'horizontale dans *Sur ton front !*.
 
-</td>
-<td width="50%" valign="top">
-
-**Accessibilité**
+### Accessibilité
 
 - Animations et secousses **désactivées** si l'appareil demande moins de mouvement (`prefers-reduced-motion`).
 - Notifications **annoncées aux lecteurs d'écran** (`aria-live`), vraie barre de progression (`role="progressbar"`).
@@ -188,11 +180,8 @@ La position ne quitte jamais l'appareil.
 - **Secousses légères et courtes**, texte clair sur fond sombre contrasté.
 - **Alternative au capteur** : un simple toucher remplace l'inclinaison.
 
-*Limite connue : Objets cachés ne se joue pas encore au clavier seul.*
-
-</td>
-</tr>
-</table>
+> [!NOTE]
+> Limite connue : *Objets cachés* ne se joue pas encore au clavier seul.
 
 ---
 
@@ -217,7 +206,7 @@ La position ne quitte jamais l'appareil.
 
 HTML, CSS et JavaScript natifs. **Aucun framework, aucune dépendance.**
 
-```
+```text
 EuroTunnel/
 ├── index.html               page témoin qui joue le rôle d'un site existant
 ├── traversee.js             toute l'expérience, en un seul fichier
@@ -238,7 +227,7 @@ EuroTunnel/
     └── record.mp4           vidéo de démonstration (intégration dans SurfWatch)
 ```
 
-**Comment la couche reste invisible pour le site hôte**
+### Comment la couche reste invisible pour le site hôte
 
 | Besoin | Solution |
 |---|---|
@@ -255,10 +244,14 @@ EuroTunnel/
 ### Intégrer la Traversée
 
 1. Copier `traversee.js`, `sw.js`, `manifest.webmanifest` et `icon.svg` à la racine du site.
-2. Ajouter avant `</body>` : `<script src="traversee.js" data-sw="sw.js"></script>`
+2. Ajouter avant `</body>` :
+   ```html
+   <script src="traversee.js" data-sw="sw.js"></script>
+   ```
 3. Dans `sw.js`, ajouter à `CORE` les pages et fichiers essentiels du site (CSS, JS, images).
 
-Le site doit être servi en **https** ou en `localhost`.
+> [!IMPORTANT]
+> Le site doit être servi en **https** ou en `localhost` (obligatoire pour le Service Worker et le GPS).
 
 ### Réagir aux événements
 
@@ -267,6 +260,8 @@ window.addEventListener('traversee', e => {
   if (e.detail.type === 'lang') monApp.setLangue(e.detail.lang); // 'fr' | 'en'
 });
 ```
+
+Types d'événements disponibles :
 
 `start` · `tunnel-in` · `remous` · `border` · `family-break` · `tunnel-out` · `arrival` · `offline` · `online` · `degraded` · `lang` · `mode` · `gps`
 
@@ -278,13 +273,16 @@ window.addEventListener('traversee', e => {
 | `UnderwaterLayer.openCompact()` | Ouvre la Traversée en mode intégré |
 | `UnderwaterLayer.start()` | Démarre la traversée |
 | `UnderwaterLayer.close()` | Ferme la Traversée, le site revient tel quel |
-| `UnderwaterLayer.mode()` | `closed`, `immersive` ou `compact` |
+| `UnderwaterLayer.mode()` | Renvoie `closed`, `immersive` ou `compact` |
 | `UnderwaterLayer.simulateGps(lat, lon)` | Simule une position GPS |
 | `UnderwaterLayer.simulateGpsLoss()` | Simule la perte du signal GPS |
 
 ### Réglages
 
-Dans `traversee.js` : `T_IN` / `T_OUT` (minutes d'entrée et de sortie du tunnel, 6,5 et 28,5) et `TERM` (coordonnées des terminaux).
+Dans `traversee.js` :
+
+- `T_IN` / `T_OUT` : minutes d'entrée et de sortie du tunnel (6,5 et 28,5) ;
+- `TERM` : coordonnées des terminaux.
 
 ### Lancer en local et tester
 
@@ -302,14 +300,8 @@ npx serve          # ou l'extension Live Server de VS Code
 ---
 
 <div align="center">
-
-**Bon voyage sous la Manche.**
-
-**[eurotunnelfdefis-production.up.railway.app](https://eurotunnelfdefis-production.up.railway.app)**
-
-<!-- Remplacez par le nom de votre équipe et ses membres -->
-NightShift
-
-<sub>Nuit de l'Info 2026 · Défi « Traversée sous la Manche »</sub>
-
+  <p><strong>Bon voyage sous la Manche. 🌊🚆</strong></p>
+  <p><a href="https://eurotunnelfdefis-production.up.railway.app">eurotunnelfdefis-production.up.railway.app</a></p>
+  <p><strong>NightShift</strong></p>
+  <p><sub>Nuit de l'Info 2026 · Défi « Traversée sous la Manche »</sub></p>
 </div>
