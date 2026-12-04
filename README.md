@@ -9,11 +9,24 @@
 Un mode hors connexion, bilingue et familial pour les 35 minutes du Shuttle,<br>
 qui se pose sur n'importe quel site sans en modifier une ligne.
 
-**[Ouvrir le site](https://25019-prog.github.io/EuroTunnel/)** &nbsp;·&nbsp; **[Démo en 30 s](https://25019-prog.github.io/EuroTunnel/?demo)** &nbsp;·&nbsp; **[Vidéo](docs/record.mp4)**
+### [▶ Ouvrir le site : SurfWatch + Traversée](https://eurotunnelfdefis-production.up.railway.app)
+
+**[Vidéo de démonstration](docs/record.mp4)** &nbsp;·&nbsp; **[Démo autonome en 30 s](https://25019-prog.github.io/EuroTunnel/?demo)** &nbsp;·&nbsp; **[Dépôt GitHub](https://github.com/25019-prog/EuroTunnel)**
 
 <sub>Nuit de l'Info 2026 · Défi « Traversée sous la Manche »</sub>
 
 </div>
+
+---
+
+## Liens
+
+| | |
+|---|---|
+| **Site réalisé pendant la Nuit de l'Info** | https://eurotunnelfdefis-production.up.railway.app |
+| **Démo autonome de la Traversée** (page témoin) | https://25019-prog.github.io/EuroTunnel/ · version 30 s : [?demo](https://25019-prog.github.io/EuroTunnel/?demo) |
+| **Dépôt GitHub** | https://github.com/25019-prog/EuroTunnel |
+| **Vidéo de démonstration** | [docs/record.mp4](docs/record.mp4) |
 
 ---
 
@@ -66,7 +79,7 @@ Une couche qui se pose sur le site existant. Elle garde tout en cache, s'active 
 
 ## Intégrée à SurfWatch en une ligne
 
-SurfWatch aide les surfeurs à choisir leur spot (vagues, vent, marée, indicateur de qualité de l'eau). Il a été réalisé pour le défi Surfrider Foundation Europe. Pour lui ajouter la Traversée, une seule ligne suffit :
+**[SurfWatch](https://eurotunnelfdefis-production.up.railway.app)** aide les surfeurs à choisir leur spot (vagues, vent, marée, indicateur de qualité de l'eau) et à garder un journal de leurs sessions. Il a été réalisé pour le défi Surfrider Foundation Europe. Pour lui ajouter la Traversée, une seule ligne suffit :
 
 ```html
 <script src="traversee.js" data-sw="sw.js"></script>
@@ -74,7 +87,7 @@ SurfWatch aide les surfeurs à choisir leur spot (vagues, vent, marée, indicate
 
 La Traversée vit dans un **Shadow DOM** : elle n'hérite d'aucun style de SurfWatch et n'en modifie aucun. Quand on la quitte, la page est rendue telle quelle.
 
-Tout cela est visible dans la [vidéo de démonstration](docs/record.mp4) : connexion perdue, SurfWatch reste utilisable, passage en mode immersif, puis retour à SurfWatch intact.
+Essayez-le sur **https://eurotunnelfdefis-production.up.railway.app** : coupez le Wi-Fi et la Traversée prend le relais. Tout cela est visible dans la [vidéo de démonstration](docs/record.mp4) : connexion perdue, SurfWatch reste utilisable, passage en mode immersif, puis retour à SurfWatch intact.
 
 ---
 
@@ -202,7 +215,7 @@ La position ne quitte jamais l'appareil.
 | Hors connexion ou connexion fortement dégradée | Service Worker, détection coupure et 2G, activation automatique |
 | Maintien des fonctionnalités essentielles | SurfWatch reste utilisable pendant tout le trajet (voir la vidéo) |
 | Messages clairs et compréhension immédiate | Une notification par événement, voie de progression, état du réseau et du GPS |
-| Intégration au projet principal | Une ligne de script dans SurfWatch, aucune modification de son code |
+| Intégration au projet principal | Une ligne de script dans [SurfWatch](https://eurotunnelfdefis-production.up.railway.app), aucune modification de son code |
 | Usage familial, bilingue français / anglais | Jeux de 1 à 12 joueurs, interface entièrement bilingue |
 
 ---
@@ -299,6 +312,8 @@ npx serve          # ou l'extension Live Server de VS Code
 <div align="center">
 
 **Bon voyage sous la Manche.**
+
+**[eurotunnelfdefis-production.up.railway.app](https://eurotunnelfdefis-production.up.railway.app)**
 
 <!-- Remplacez par le nom de votre équipe et ses membres -->
 NOM DE L'ÉQUIPE · Prénom Nom · Prénom Nom · Prénom Nom
