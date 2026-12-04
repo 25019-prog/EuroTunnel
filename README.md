@@ -11,12 +11,6 @@ qui se pose sur n'importe quel site sans en modifier une ligne.
 
 ### [▶ Ouvrir le site : SurfWatch + Traversée](https://eurotunnelfdefis-production.up.railway.app)
 
-**[Vidéo de démonstration](docs/record.mp4)** &nbsp;·&nbsp; **[Démo autonome en 30 s](https://25019-prog.github.io/EuroTunnel/?demo)** &nbsp;·&nbsp; **[Dépôt GitHub](https://github.com/25019-prog/EuroTunnel)**
-
-<sub>Nuit de l'Info 2026 · Défi « Traversée sous la Manche »</sub>
-
-</div>
-
 ---
 
 ## Liens
@@ -24,9 +18,8 @@ qui se pose sur n'importe quel site sans en modifier une ligne.
 | | |
 |---|---|
 | **Site réalisé pendant la Nuit de l'Info** | https://eurotunnelfdefis-production.up.railway.app |
-| **Démo autonome de la Traversée** (page témoin) | https://25019-prog.github.io/EuroTunnel/ · version 30 s : [?demo](https://25019-prog.github.io/EuroTunnel/?demo) |
 | **Dépôt GitHub** | https://github.com/25019-prog/EuroTunnel |
-| **Vidéo de démonstration** | [docs/record.mp4](docs/record.mp4) |
+
 
 ---
 
@@ -316,7 +309,7 @@ npx serve          # ou l'extension Live Server de VS Code
 **[eurotunnelfdefis-production.up.railway.app](https://eurotunnelfdefis-production.up.railway.app)**
 
 <!-- Remplacez par le nom de votre équipe et ses membres -->
-NOM DE L'ÉQUIPE · Prénom Nom · Prénom Nom · Prénom Nom
+NightShift
 
 <sub>Nuit de l'Info 2026 · Défi « Traversée sous la Manche »</sub>
 
