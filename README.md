@@ -296,7 +296,6 @@ npx serve          # ou l'extension Live Server de VS Code
 
 | Pour tester | Comment |
 |---|---|
-| Toute la traversée en 30 s | Ajouter `?demo` à l'adresse |
 | La coupure réseau | Couper le Wi-Fi, ou DevTools → Network → **Offline** |
 | Le GPS sans voyager | DevTools → Sensors → Location : Coquelles (`50.93, 1.815`), puis *Location unavailable*, puis Folkestone (`51.094, 1.14`) |
 
